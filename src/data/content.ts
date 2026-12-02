@@ -128,3 +128,30 @@ export const projects: Project[] = [
     url: "https://github.com/Hari31416/kagglex",
   },
 ];
+
+// Hero words and the category each one highlights.
+export const tokens: { word: string; cat: Category }[] = [
+  { word: "agents", cat: "agents" },
+  { word: "search", cat: "retrieval" },
+  { word: "voices", cat: "indic" },
+  { word: "tiny models", cat: "inference" },
+];
+
+export const ticker = [
+  "LangGraph",
+  "vLLM",
+  "ONNX",
+  "MLX",
+  "WebGPU",
+  "Pyodide",
+  "pgvector",
+  "Qdrant",
+  "FastAPI",
+  "React",
+  "TypeScript",
+  "Whisper",
+  "Bhashini",
+  "Cloudflare Workers",
+  "LoRA",
+  "DPO",
+];
