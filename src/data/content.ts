@@ -33,10 +33,33 @@ export const links = [
   { label: "Kaggle", url: "https://www.kaggle.com/hari31416" },
 ];
 
-export const dayJob = [
-  { n: "22", unit: "languages", text: "in a nationwide grievance assistant" },
-  { n: "90", unit: "ministries", text: "its complaints are routed across" },
-  { n: "2", unit: "national", text: "government AI services, live" },
+// KPMG work, given equal weight. No links: these are employer projects.
+export const work = [
+  {
+    name: "GenBI",
+    line: "Ask questions of your data; get SQL, charts and a report.",
+    status: "Government use",
+  },
+  {
+    name: "AI Coding Agent",
+    line: "Writes, runs and fixes Python inside an isolated microVM.",
+    status: "Internal",
+  },
+  {
+    name: "DRT AI Platform",
+    line: "Reads scanned legal case files and checks filings.",
+    status: "Legal AI",
+  },
+  {
+    name: "Nyaya Setu",
+    line: "Legal guidance for citizens, grounded in Indian law.",
+    status: "Nationwide",
+  },
+  {
+    name: "CPGRAMS",
+    line: "A grievance assistant that speaks 22 Indian languages.",
+    status: "Nationwide",
+  },
 ];
 
 export const projects: Project[] = [

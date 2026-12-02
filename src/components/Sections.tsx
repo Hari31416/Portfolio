@@ -1,6 +1,4 @@
-import { useEffect, useRef, useState } from "react";
-import { dayJob, links, person, ticker } from "../data/content";
-import { prefersReducedMotion } from "../lib/motion";
+import { links, person, ticker, work } from "../data/content";
 
 const deva = ["अ", "क", "ह", "र", "म", "ज"];
 
@@ -24,66 +22,39 @@ export function Ticker() {
   );
 }
 
-function CountUp({ to }: { to: number }) {
-  const [v, setV] = useState(0);
-  const ref = useRef<HTMLSpanElement>(null);
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    if (prefersReducedMotion()) {
-      setV(to);
-      return;
-    }
-    const io = new IntersectionObserver(
-      ([e]) => {
-        if (!e.isIntersecting) return;
-        io.disconnect();
-        const t0 = performance.now();
-        const tick = (t: number) => {
-          const k = Math.min(1, (t - t0) / 1400);
-          setV(Math.round(to * (1 - Math.pow(1 - k, 3))));
-          if (k < 1) requestAnimationFrame(tick);
-        };
-        requestAnimationFrame(tick);
-      },
-      { threshold: 0.4 },
-    );
-    io.observe(el);
-    return () => io.disconnect();
-  }, [to]);
-  return (
-    <span ref={ref} className="tabular-nums">
-      {v}
-    </span>
-  );
-}
-
 export function DayJob() {
   return (
-    <section id="day-job" className="scroll-mt-4 bg-ink px-4 py-14 text-paper md:px-8 md:py-28">
+    <section id="day-job" className="scroll-mt-4 bg-ink px-4 py-16 text-paper md:px-8 md:py-28">
       <div className="flex flex-wrap items-end justify-between gap-6">
         <h2 className="font-display text-[clamp(40px,6.5vw,96px)] leading-[.9] font-black tracking-[-.045em] uppercase">
           Day job:
           <br />
-          <span className="text-signal">national</span> scale.
+          AI for <span className="text-signal">government.</span>
         </h2>
         <p className="max-w-[34ch] font-news text-xl italic opacity-75">
           {person.now}. Before that, {person.before}. Studied at {person.studied}.
         </p>
       </div>
-      <div className="mt-10 grid gap-8 border-t md:mt-16 md:gap-12 border-paper/15 pt-10 md:grid-cols-3">
-        {dayJob.map((d) => (
-          <div key={d.unit}>
-            <div className="font-display text-[clamp(110px,15vw,230px)] leading-[.78] font-black tracking-[-.07em] text-signal">
-              <CountUp to={Number(d.n)} />
+      <ol className="mt-12 grid border-t border-paper/15 sm:grid-cols-2 md:mt-16 lg:grid-cols-5">
+        {work.map((w, i) => (
+          <li
+            key={w.name}
+            className="group relative border-b border-paper/15 py-7 transition-colors sm:pr-6 lg:border-b-0 lg:border-l lg:px-6 lg:first:border-l-0 lg:first:pl-0"
+          >
+            <span className="absolute top-0 left-0 h-[3px] w-0 bg-signal transition-all duration-500 group-hover:w-full lg:group-first:left-0" />
+            <div className="flex items-baseline justify-between gap-3">
+              <span className="font-news text-[15px] italic opacity-50">
+                {String(i + 1).padStart(2, "0")}
+              </span>
+              <span className="label text-signal">{w.status}</span>
             </div>
-            <div className="mt-5 font-display text-lg font-bold tracking-tight uppercase">
-              {d.unit}
-            </div>
-            <div className="font-news text-lg italic opacity-65">{d.text}</div>
-          </div>
+            <h3 className="mt-6 font-display text-[22px] leading-tight font-bold tracking-[-.02em]">
+              {w.name}
+            </h3>
+            <p className="mt-2 font-news text-[17px] leading-snug italic opacity-70">{w.line}</p>
+          </li>
         ))}
-      </div>
+      </ol>
     </section>
   );
 }

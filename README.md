@@ -7,7 +7,7 @@ Live at https://pages.hari31416.in/014cd88954f76861afb6/
 ## What's on the page
 
 - **Attention map:** the hero words (agents, search, voices, tiny models) act as query tokens. Hovering or tapping one draws arcs to the projects it relates to. The words cycle on their own until a visitor picks one.
-- **Day job:** count-up numbers for the government work at KPMG.
+- **Day job:** five KPMG projects, given equal weight.
 
 ## Commands
 
