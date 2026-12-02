@@ -1,0 +1,16 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Instrument Serif", Georgia, serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+  --font-deva: "Tiro Devanagari Hindi", serif;
+  --font-display: "Unbounded", system-ui, sans-serif;
+  --font-news: "Newsreader", Georgia, serif;
+}
+
+html { scroll-behavior: smooth; }
+body { margin: 0; overflow-x: hidden; -webkit-font-smoothing: antialiased; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
