@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { projects } from "../data/content";
+import { copy, projects } from "../data/content";
 import Viz from "./Viz";
 
 function Card({ i, p }: { i: number; p: (typeof projects)[number] }) {
@@ -69,12 +69,12 @@ export default function Gallery() {
       <div className="lg:sticky lg:top-0 lg:flex lg:h-screen lg:flex-col lg:overflow-hidden">
         <div className="flex items-end justify-between gap-6 px-5 pt-10 pb-8 md:px-10 lg:pt-20 lg:pb-6">
           <div>
-            <p className="label mb-4 text-signal">( 02 ) Side projects</p>
+            <p className="label mb-4 text-signal">{copy.projectsLabel}</p>
             <h2 className="font-display text-[clamp(40px,5.2vw,84px)] leading-[.9] font-black tracking-[-.045em] uppercase">
-              Built after
+              {copy.projectsTitleTop}
               <br />
               <span className="font-news font-normal tracking-[-.02em] normal-case italic">
-                hours.
+                {copy.projectsTitleAccent}
               </span>
             </h2>
           </div>
@@ -95,7 +95,7 @@ export default function Gallery() {
           ))}
           <div className="hidden w-[30vw] shrink-0 flex-col justify-center lg:flex">
             <p className="font-news text-[28px] leading-snug text-paper/70 italic">
-              More on GitHub, plus models on Hugging Face.
+              {copy.projectsEnd}
             </p>
             <a
               href="https://github.com/hari31416"

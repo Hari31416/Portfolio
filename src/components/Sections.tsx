@@ -1,4 +1,4 @@
-import { links, person, ticker, work } from "../data/content";
+import { copy, links, person, ticker, work } from "../data/content";
 
 const deva = ["अ", "क", "ह", "र", "म", "ज"];
 
@@ -27,12 +27,12 @@ export function DayJob() {
     >
       <div className="flex flex-wrap items-end justify-between gap-6">
         <div>
-          <p className="label mb-4 text-signal">( 03 ) Day job</p>
+          <p className="label mb-4 text-signal">{copy.dayJobLabel}</p>
           <h2 className="font-display text-[clamp(40px,6.5vw,96px)] leading-[.9] font-black tracking-[-.045em] uppercase">
-            AI for
+            {copy.dayJobTitleTop}
             <br />
             <span className="font-news font-normal tracking-[-.02em] normal-case italic">
-              government
+              {copy.dayJobTitleAccent}
             </span>
             <span className="text-signal">.</span>
           </h2>
@@ -77,14 +77,14 @@ export function Contact() {
       >
         नमस्ते
       </span>
-      <p className="label text-signal">( 04 ) Building something with agents or models?</p>
+      <p className="label text-signal">{copy.contactLabel}</p>
       <a
         href={links[1].url}
         target="_blank"
         rel="noopener"
         className="group relative mt-4 block w-fit font-display text-[clamp(72px,16vw,250px)] leading-[.8] font-black tracking-[-.055em] uppercase transition-colors hover:text-signal"
       >
-        Say hi
+        {copy.contactAction}
         <span className="ml-[0.12em] inline-block transition-transform duration-300 group-hover:translate-x-4">
           →
         </span>
@@ -101,7 +101,7 @@ export function Contact() {
             {l.label} ↗
           </a>
         ))}
-        <span className="opacity-50 sm:ml-auto">© 2026 · Served by a Worker I wrote</span>
+        <span className="opacity-50 sm:ml-auto">{copy.footerNote}</span>
       </div>
     </section>
   );

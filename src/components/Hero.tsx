@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState } from "react";
-import { person } from "../data/content";
+import { copy, person } from "../data/content";
 import { isTouch, prefersReducedMotion } from "../lib/motion";
 
-// The name, "translated" back and forth between scripts by a few thousand particles.
+// The name written in Latin and Devanagari scripts across particle frames.
 const frames = [
   { text: "HARIKESH", font: "900 {s}px Unbounded", lang: "en" },
   { text: "हरिकेश", font: "400 {s}px 'Tiro Devanagari Hindi'", lang: "hi" },
@@ -185,14 +185,13 @@ export default function Hero() {
   return (
     <section className="relative flex h-[100svh] min-h-[560px] flex-col">
       <div className="flex items-start justify-between gap-6 px-5 pt-24 md:px-10">
-        <p className="max-w-[26ch] font-news text-[clamp(19px,1.7vw,26px)] leading-snug text-paper/80 animate-[up_.9s_.2s_both]">
-          AI engineer in {person.where}. I build agents, search, voices in 22 languages, and models
-          small enough to run in a browser tab.
+        <p className="max-w-[28ch] font-news text-[clamp(19px,1.7vw,26px)] leading-snug text-paper/80 animate-[up_.9s_.2s_both]">
+          {copy.heroIntro}
         </p>
         <p className="label hidden text-right text-paper/50 md:block">
-          <span className="text-signal">{f.lang === "hi" ? "EN → HI" : "HI → EN"}</span>
+          <span className="text-signal">{f.lang === "hi" ? "Devanagari" : "Latin"}</span>
           <br />
-          translating, live
+          {String(frame + 1).padStart(2, "0")} / {String(frames.length).padStart(2, "0")}
         </p>
       </div>
       <canvas
@@ -201,9 +200,9 @@ export default function Hero() {
         role="img"
         className="min-h-0 w-full flex-1 cursor-crosshair touch-pan-y"
       />
-      <div className="flex items-end justify-between px-5 pb-6 md:px-10">
-        <p className="label text-paper/50">{isTouch() ? "Tap" : "Stir it. Click"} to translate</p>
-        <div className="flex gap-1.5" aria-hidden="true">
+      <div className="flex items-end justify-between gap-4 px-5 pb-6 md:px-10">
+        <p className="label text-paper/50">{isTouch() ? "Tap" : "Hover · Click"} for next</p>
+        <div className="flex shrink-0 gap-1.5" aria-hidden="true">
           {frames.map((_, i) => (
             <span
               key={i}
@@ -211,7 +210,7 @@ export default function Hero() {
             />
           ))}
         </div>
-        <a href="#manifesto" className="label text-paper/50 hover:text-signal">
+        <a href="#manifesto" className="label whitespace-nowrap text-paper/50 hover:text-signal">
           Scroll ↓
         </a>
       </div>

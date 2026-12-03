@@ -234,13 +234,13 @@ function Scripts() {
   );
 }
 
-// The reasoning trace gets shorter.
+// The reasoning trace gets compressed from verbose to telegraphic.
 const long =
-  "Okay, let me think about this carefully. First, I should consider what the question is really asking, then";
+  "To find the total amount of money they have, first I need to calculate how much Sarah has. Sarah has $10. Then Mark...";
 function Grug() {
   const t = useTick(60, 160);
   const shown = t < 70 ? long.slice(0, Math.min(long.length, t * 2)) : "";
-  const short = t >= 80 ? "me think less. answer 42.".slice(0, (t - 80) * 0.6) : "";
+  const short = t >= 80 ? "Sarah 10. Mark 30. Total 40.".slice(0, (t - 80) * 0.6) : "";
   return (
     <div className="flex h-full flex-col justify-center font-news text-[19px] leading-snug">
       <p

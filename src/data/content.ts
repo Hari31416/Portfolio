@@ -29,33 +29,53 @@ export const links = [
   { label: "LinkedIn", url: "https://www.linkedin.com/in/hari31416/" },
   { label: "Hugging Face", url: "https://huggingface.co/hari31416" },
   { label: "Kaggle", url: "https://www.kaggle.com/hari31416" },
+  { label: "Blog", url: "https://blogs.hari31416.in" },
 ];
+
+export const copy = {
+  heroIntro:
+    "AI engineer in New Delhi. I work on agentic workflows, hybrid search, local browser inference, and tools for Indian languages.",
+  manifestoLabel: "( 01 ) Focus",
+  manifesto:
+    "I build AI systems for government platforms and publish open-source tools on the side. Most of my work covers sandboxed agents, hybrid search, local browser inference, and Indian languages.",
+  manifestoHot: new Set(["agents,", "search,", "browser", "languages."]),
+  projectsLabel: "( 02 ) Open source",
+  projectsTitleTop: "Side",
+  projectsTitleAccent: "projects.",
+  projectsEnd: "More repositories on GitHub and models on Hugging Face.",
+  dayJobLabel: "( 03 ) Day job",
+  dayJobTitleTop: "AI for",
+  dayJobTitleAccent: "government",
+  contactLabel: "( 04 ) Contact",
+  contactAction: "Say hi",
+  footerNote: "© 2026 · Served from R2 via a custom Worker",
+};
 
 // KPMG work, given equal weight. No links: these are employer projects.
 export const work = [
   {
     name: "GenBI",
-    line: "Ask questions of your data; get SQL, charts and a report.",
+    line: "Conversational BI workspace turning database and sheet queries into SQL, charts, and PDF reports.",
     status: "Government use",
   },
   {
     name: "AI Coding Agent",
-    line: "Writes, runs and fixes Python inside an isolated microVM.",
+    line: "Executes agent-generated Python and data analysis workflows inside ephemeral microVMs.",
     status: "Internal",
   },
   {
     name: "DRT AI Platform",
-    line: "Reads scanned legal case files and checks filings.",
+    line: "Modular OCR, filing scrutiny, and hybrid judgment search for Debt Recovery Tribunals.",
     status: "Legal AI",
   },
   {
     name: "Nyaya Setu",
-    line: "Legal guidance for citizens, grounded in Indian law.",
+    line: "Multilingual hybrid RAG answering citizen queries across Indian legal statutes.",
     status: "Nationwide",
   },
   {
     name: "CPGRAMS",
-    line: "A grievance assistant that speaks 22 Indian languages.",
+    line: "Voice and text grievance intake in 22 Indian languages, routing across 90+ ministries.",
     status: "Nationwide",
   },
 ];
@@ -64,7 +84,7 @@ export const projects: Project[] = [
   {
     id: "browser-agents",
     name: "Browser Agents",
-    line: "An agent that plans, uses tools and runs Python, all inside a browser tab.",
+    line: "TypeScript agent runtime with tool calling, OPFS staging, and sandboxed Pyodide Python.",
     tags: ["TypeScript", "Pyodide", "OPFS"],
     cats: ["agents"],
     url: "https://github.com/Hari31416/browser-agents",
@@ -72,15 +92,15 @@ export const projects: Project[] = [
   {
     id: "webvoice",
     name: "WebVoice Studio",
-    line: "Talk to an LLM. Speech in, speech out, nothing leaves the browser.",
+    line: "Client-side voice workbench running STT, local LLMs, and streaming TTS over WebGPU and WASM.",
     tags: ["WebGPU", "Whisper", "Piper"],
     cats: ["inference", "indic"],
     url: "https://github.com/Hari31416/local-voice-chat",
   },
   {
     id: "indictrans2",
-    name: "IndicTrans2, shrunk",
-    line: "Translation models squeezed to run on WebGPU.",
+    name: "IndicTrans2 ONNX",
+    line: "Custom ONNX export pipeline for running IndicTrans2 translation models locally on WebGPU and WASM.",
     stat: "1.9 → 1.05 GB",
     tags: ["ONNX", "INT8", "WebGPU"],
     cats: ["inference", "indic"],
@@ -89,7 +109,7 @@ export const projects: Project[] = [
   {
     id: "search-anything",
     name: "Search Anything",
-    line: "Find the moment in a video, audio clip, image or PDF.",
+    line: "Hybrid keyword and semantic search across documents, images, audio, and timestamped video.",
     stat: "1308 → 466 ms",
     tags: ["EmbeddingGemma", "Whisper", "pgvector"],
     cats: ["retrieval"],
@@ -98,7 +118,7 @@ export const projects: Project[] = [
   {
     id: "indic-utils",
     name: "indic-language-utils",
-    line: "One interface for translation, speech and script across 22 Indian languages.",
+    line: "Provider-neutral Python interface for detection, translation, transliteration, and speech across 22 languages.",
     stat: "22 languages",
     tags: ["Python", "Bhashini", "PyPI"],
     cats: ["indic", "tools"],
@@ -107,8 +127,8 @@ export const projects: Project[] = [
   {
     id: "grug",
     name: "Grug fine-tune",
-    line: "Teaching a reasoning model to talk less with SFT and DPO.",
-    stat: "me think less",
+    line: "LoRA SFT and DPO experiments compressing verbose reasoning traces on 1.5B and 7B models.",
+    stat: "160 → 107 tok",
     tags: ["QLoRA", "DPO", "GSM8K"],
     cats: ["inference"],
     url: "https://github.com/Hari31416/qwen-grug-finetune",
@@ -116,7 +136,7 @@ export const projects: Project[] = [
   {
     id: "browser-rag",
     name: "Browser RAG",
-    line: "Embed, search and answer with citations, fully client-side.",
+    line: "Client-side RAG engine using WASM PDF parsing, PGlite pgvector search, and cited local answers.",
     stat: "0 servers",
     tags: ["PGlite", "pgvector", "Web Workers"],
     cats: ["retrieval", "inference"],
@@ -125,7 +145,7 @@ export const projects: Project[] = [
   {
     id: "agentic-analyst",
     name: "Agentic RAG Analyst",
-    line: "Research across docs, SQL and sheets, with code sealed in a microVM.",
+    line: "Resumable LangGraph analyst across docs, SQL, and sheets with network-disabled microVM Python.",
     stat: "50-question eval",
     tags: ["LangGraph", "microVMs"],
     cats: ["agents", "retrieval"],
@@ -134,7 +154,7 @@ export const projects: Project[] = [
   {
     id: "bodhan",
     name: "Bodhan AI Exports",
-    line: "Indic OCR on MLX and a 1B speech model at a third of the size.",
+    line: "MLX and ONNX exports for IndicOCR and an INT8-quantized 1B FastConformer speech model.",
     stat: "−67.6% size",
     tags: ["MLX", "ONNX"],
     cats: ["inference", "indic"],
@@ -143,7 +163,7 @@ export const projects: Project[] = [
   {
     id: "kagglex",
     name: "kagglex",
-    line: "Ship a local project to a Kaggle GPU with one command.",
+    line: "Python SDK and CLI for packaging local projects and running jobs on Kaggle GPUs and TPUs.",
     tags: ["CLI", "PyPI"],
     cats: ["tools"],
     url: "https://github.com/Hari31416/kagglex",
