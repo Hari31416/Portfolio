@@ -1,46 +1,52 @@
-import { useCallback, useEffect, useState } from "react";
-import AttentionMap from "./components/AttentionMap";
+import { useEffect, useState } from "react";
+import Cursor from "./components/Cursor";
+import Gallery from "./components/Gallery";
+import Hero from "./components/Hero";
+import Manifesto from "./components/Manifesto";
 import { Contact, DayJob, Ticker } from "./components/Sections";
-import { person, tokens, type Category } from "./data/content";
+import { person } from "./data/content";
 
 export default function App() {
-  const [active, setActive] = useState<Category | null>(tokens[0].cat);
-  const [auto, setAuto] = useState(true);
-
-  // Cycle the hero tokens until the visitor picks one.
+  // Header slides away while scrolling down and returns on the way up.
+  const [hide, setHide] = useState(false);
   useEffect(() => {
-    if (!auto) return;
-    let i = 0;
-    const t = setInterval(() => setActive(tokens[++i % tokens.length].cat), 2600);
-    return () => clearInterval(t);
-  }, [auto]);
-
-  const pick = useCallback((c: Category) => {
-    setAuto(false);
-    setActive(c);
+    let last = scrollY;
+    const on = () => {
+      const y = scrollY;
+      if (Math.abs(y - last) > 6) setHide(y > last && y > 120);
+      last = y;
+    };
+    addEventListener("scroll", on, { passive: true });
+    return () => removeEventListener("scroll", on);
   }, []);
-
   return (
-    <div className="min-h-screen bg-paper text-ink selection:bg-signal selection:text-white">
-      <header className="flex items-center justify-between gap-4 border-b-2 border-ink px-4 py-3 label md:px-8">
-        <span className="font-black">HK</span>
-        <span className="hidden sm:inline">
-          {person.role} — {person.where}
+    <div className="grain min-h-screen bg-ink text-paper selection:bg-signal selection:text-ink">
+      <Cursor />
+      <header
+        className={`fixed inset-x-0 top-0 z-40 flex items-center justify-between gap-4 px-5 py-5 label mix-blend-difference transition-transform duration-500 md:px-10 ${hide ? "-translate-y-full" : ""}`}
+      >
+        <a href="#" className="font-black text-paper">
+          HK<span className="text-signal">.</span>
+        </a>
+        <span className="hidden text-paper sm:inline">
+          {person.role} · {person.where}
         </span>
-        <nav className="flex gap-5">
+        <nav className="flex gap-5 text-paper">
+          <a href="#work" className="hover:text-signal">
+            Projects
+          </a>
           <a href="#day-job" className="hover:text-signal">
             Work
           </a>
-          <a
-            href="#contact"
-            className="underline decoration-2 underline-offset-4 hover:text-signal"
-          >
+          <a href="#contact" className="hover:text-signal">
             Contact
           </a>
         </nav>
       </header>
       <main>
-        <AttentionMap active={active} onPick={pick} />
+        <Hero />
+        <Manifesto />
+        <Gallery />
         <Ticker />
         <DayJob />
         <Contact />

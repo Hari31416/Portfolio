@@ -24,8 +24,6 @@ export const person = {
   studied: "IIT Delhi, BITS Pilani",
 };
 
-export const builds = ["agents", "search engines", "voices", "tiny models", "things that ship"];
-
 export const links = [
   { label: "GitHub", url: "https://github.com/hari31416" },
   { label: "LinkedIn", url: "https://www.linkedin.com/in/hari31416/" },
@@ -150,14 +148,6 @@ export const projects: Project[] = [
     cats: ["tools"],
     url: "https://github.com/Hari31416/kagglex",
   },
-];
-
-// Hero words and the category each one highlights.
-export const tokens: { word: string; cat: Category }[] = [
-  { word: "agents", cat: "agents" },
-  { word: "search", cat: "retrieval" },
-  { word: "voices", cat: "indic" },
-  { word: "tiny models", cat: "inference" },
 ];
 
 export const ticker = [

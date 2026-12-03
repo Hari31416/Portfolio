@@ -6,8 +6,11 @@ Live at https://pages.hari31416.in/014cd88954f76861afb6/
 
 ## What's on the page
 
-- **Attention map:** the hero words (agents, search, voices, tiny models) act as query tokens. Hovering or tapping one draws arcs to the projects it relates to. The words cycle on their own until a visitor picks one.
-- **Day job:** five KPMG projects, given equal weight.
+- **Hero:** a few thousand canvas particles spell the name, then re-form it in Devanagari (HARIKESH ⇄ हरिकेश, KUSHWAHA ⇄ कुशवाहा). The cursor scatters them; a click skips to the next frame. On narrow screens long Latin words split onto two lines.
+- **Manifesto:** a paragraph whose words light up as it scrolls past.
+- **Side projects:** on desktop the section pins and the cards move sideways as you scroll. Each card has its own small live drawing (`src/components/Viz.tsx`); the Search Anything one follows the cursor. Below 1024px the cards stack.
+- **Day job:** five KPMG projects, given equal weight, on a light band.
+- **Details:** blend-mode cursor, film grain, a header that hides while scrolling down, and `prefers-reduced-motion` support (the particles snap into place).
 
 ## Commands
 
@@ -30,4 +33,4 @@ make help       # everything else
 - Link only public repositories. pages-worker and hindi-ocr are private.
 - Keep metrics consistent with `CVs_private/fourth_stage/resume_details/`.
 
-`legacy-index.html` is the first single-file version, kept for reference. Earlier design directions (Trace, a terminal-style agent run, and Atlas) are in the git history.
+`legacy-index.html` is the first single-file version, kept for reference. Earlier design directions (Trace, a terminal-style agent run, Atlas, and the light attention map) are in the git history.
