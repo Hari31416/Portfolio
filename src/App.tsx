@@ -23,12 +23,9 @@ export default function App() {
     <div className="grain min-h-screen bg-ink text-paper selection:bg-signal selection:text-ink">
       <Cursor />
       <header
-        className={`fixed inset-x-0 top-0 z-40 flex items-center justify-between gap-4 px-5 py-5 label mix-blend-difference transition-transform duration-500 md:px-10 ${hide ? "-translate-y-full" : ""}`}
+        className={`fixed inset-x-0 top-0 z-40 flex items-center justify-end gap-4 px-5 py-5 label mix-blend-difference transition-transform duration-500 md:px-10 ${hide ? "-translate-y-full" : ""}`}
       >
-        <a href="#" className="font-black text-paper">
-          HK<span className="text-signal">.</span>
-        </a>
-        <span className="hidden text-paper sm:inline">
+        <span className="hidden text-paper md:absolute md:left-1/2 md:block md:-translate-x-1/2">
           {person.role} · {person.where}
         </span>
         <nav className="flex gap-5 text-paper">

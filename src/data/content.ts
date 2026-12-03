@@ -36,8 +36,10 @@ export const copy = {
   heroIntro:
     "AI engineer in India. I work on agentic workflows, hybrid search, local browser inference, and tools for Indian languages.",
   manifestoLabel: "( 01 ) Focus",
-  manifesto:
-    "I build AI systems for government platforms and publish open-source tools on the side. Most of my work covers sandboxed agents, hybrid search, local browser inference, and Indian languages.",
+  manifesto: [
+    "I build AI systems for government platforms and publish open-source tools on the side.",
+    "Most of my work covers sandboxed agents, hybrid search, local browser inference, and Indian languages.",
+  ],
   manifestoHot: new Set(["agents,", "search,", "browser", "languages."]),
   projectsLabel: "( 02 ) Open source",
   projectsTitleTop: "Side",
