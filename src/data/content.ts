@@ -18,7 +18,7 @@ export const person = {
   first: "Harikesh",
   last: "Kushwaha",
   role: "AI Engineer",
-  where: "New Delhi",
+  where: "India",
   now: "KPMG · AI Center of Excellence",
   before: "Paisabazaar, Nuvoretail",
   studied: "IIT Delhi, BITS Pilani",
@@ -34,7 +34,7 @@ export const links = [
 
 export const copy = {
   heroIntro:
-    "AI engineer in New Delhi. I work on agentic workflows, hybrid search, local browser inference, and tools for Indian languages.",
+    "AI engineer in India. I work on agentic workflows, hybrid search, local browser inference, and tools for Indian languages.",
   manifestoLabel: "( 01 ) Focus",
   manifesto:
     "I build AI systems for government platforms and publish open-source tools on the side. Most of my work covers sandboxed agents, hybrid search, local browser inference, and Indian languages.",
