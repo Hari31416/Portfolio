@@ -11,6 +11,7 @@ const frames = [
 ];
 
 type Pt = [number, number];
+type Box = { minX: number; maxX: number; minY: number; maxY: number };
 
 function sample(text: string, font: string, w: number, h: number, gap: number): Pt[] {
   const c = document.createElement("canvas");
@@ -52,13 +53,29 @@ export default function Hero() {
       H = 0,
       raf = 0,
       cur = 0,
-      targets: Pt[][] = [];
+      targets: Pt[][] = [],
+      bounds: Box[] = [];
     let px = new Float32Array(0),
       py = new Float32Array(0),
       vx = new Float32Array(0),
       vy = new Float32Array(0),
       hot = new Uint8Array(0);
     const mouse = { x: -1e4, y: -1e4 };
+
+    const boxOf = (pts: Pt[]): Box => {
+      if (!pts.length) return { minX: 0, maxX: 0, minY: 0, maxY: 0 };
+      let minX = Infinity,
+        maxX = -Infinity,
+        minY = Infinity,
+        maxY = -Infinity;
+      for (const [x, y] of pts) {
+        if (x < minX) minX = x;
+        if (x > maxX) maxX = x;
+        if (y < minY) minY = y;
+        if (y > maxY) maxY = y;
+      }
+      return { minX, maxX, minY, maxY };
+    };
 
     const assign = (i: number) => {
       const t = targets[i];
@@ -67,6 +84,42 @@ export default function Hero() {
       return (k: number) => t[(k * 7919) % n];
     };
     let pick = (k: number): Pt => [k, k];
+
+    const isHoveringText = () => {
+      if (mouse.x < -1e3 || !bounds[cur]) return false;
+      const pad = 72;
+      const b = bounds[cur];
+      return (
+        mouse.x >= b.minX - pad &&
+        mouse.x <= b.maxX + pad &&
+        mouse.y >= b.minY - pad &&
+        mouse.y <= b.maxY + pad
+      );
+    };
+
+    let timer = 0;
+    let paused = false;
+    const schedule = (delay = 3400) => {
+      clearTimeout(timer);
+      timer = window.setTimeout(() => {
+        if (isHoveringText()) {
+          paused = true;
+          return;
+        }
+        go((cur + 1) % frames.length);
+        schedule();
+      }, delay);
+    };
+
+    const syncHover = () => {
+      if (isHoveringText()) {
+        clearTimeout(timer);
+        paused = true;
+      } else if (paused) {
+        paused = false;
+        schedule(2400);
+      }
+    };
 
     const build = () => {
       const dpr = Math.min(devicePixelRatio || 1, 2);
@@ -77,6 +130,7 @@ export default function Hero() {
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       const gap = W < 640 ? 4 : W < 1200 ? 5 : 6;
       targets = frames.map((f) => sample(f.text, f.font, W, H, gap));
+      bounds = targets.map(boxOf);
       const N = Math.max(...targets.map((t) => t.length));
       const old = px.length;
       const nx = new Float32Array(N),
@@ -91,6 +145,7 @@ export default function Hero() {
       vy = new Float32Array(N);
       hot = new Uint8Array(N).map(() => (Math.random() < 0.07 ? 1 : 0));
       pick = assign(cur);
+      syncHover();
     };
 
     const tick = () => {
@@ -129,26 +184,24 @@ export default function Hero() {
       if (still) tick();
     };
 
-    let timer = 0;
-    const loop = () => {
-      timer = window.setTimeout(() => {
-        go((cur + 1) % frames.length);
-        loop();
-      }, 3400);
-    };
-
     const onMove = (e: PointerEvent) => {
       const r = cv.getBoundingClientRect();
       mouse.x = e.clientX - r.left;
       mouse.y = e.clientY - r.top;
+      syncHover();
     };
     const onLeave = () => {
       mouse.x = mouse.y = -1e4;
+      syncHover();
     };
     const onClick = () => {
       clearTimeout(timer);
       go((cur + 1) % frames.length);
-      loop();
+      if (isHoveringText()) paused = true;
+      else {
+        paused = false;
+        schedule();
+      }
     };
     const onResize = () => build();
 
@@ -162,20 +215,24 @@ export default function Hero() {
         if (dead) return;
         build();
         tick();
-        loop();
+        if (!paused) schedule();
       });
 
+    const touch = isTouch();
+    cv.addEventListener("pointerenter", onMove);
     cv.addEventListener("pointermove", onMove);
     cv.addEventListener("pointerleave", onLeave);
-    if (isTouch()) cv.addEventListener("pointerup", onLeave);
+    if (touch) cv.addEventListener("pointerup", onLeave);
     cv.addEventListener("click", onClick);
     addEventListener("resize", onResize);
     return () => {
       dead = true;
       cancelAnimationFrame(raf);
       clearTimeout(timer);
+      cv.removeEventListener("pointerenter", onMove);
       cv.removeEventListener("pointermove", onMove);
       cv.removeEventListener("pointerleave", onLeave);
+      if (touch) cv.removeEventListener("pointerup", onLeave);
       cv.removeEventListener("click", onClick);
       removeEventListener("resize", onResize);
     };
