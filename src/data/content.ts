@@ -272,6 +272,8 @@ export const ticker = [
   "Whisper",
   "Bhashini",
   "Cloudflare Workers",
+  "AWS",
+  "GCP",
   "LoRA",
   "DPO",
 ];
