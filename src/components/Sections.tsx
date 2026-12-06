@@ -1,4 +1,4 @@
-import { copy, links, person, ticker, work } from "../data/content";
+import { copy, education, experience, links, ticker, work } from "../data/content";
 
 const deva = ["अ", "क", "ह", "र", "म", "ज"];
 
@@ -37,9 +37,7 @@ export function DayJob() {
             <span className="text-signal">.</span>
           </h2>
         </div>
-        <p className="max-w-[34ch] font-news text-xl italic opacity-70">
-          {person.now}. Before that, {person.before}. Studied at {person.studied}.
-        </p>
+        <p className="max-w-[34ch] font-news text-xl italic opacity-70">{copy.dayJobNote}</p>
       </div>
       <ol className="mt-12 grid border-t border-ink/20 sm:grid-cols-2 md:mt-16 lg:grid-cols-5">
         {work.map((w, i) => (
@@ -65,11 +63,73 @@ export function DayJob() {
   );
 }
 
+export function Background() {
+  return (
+    <section id="background" className="scroll-mt-4 px-5 py-16 md:px-10 md:py-24">
+      <p className="label mb-3 text-signal">{copy.backgroundLabel}</p>
+      <h2 className="font-display text-[clamp(34px,4.8vw,72px)] leading-[.92] font-black tracking-[-.045em] uppercase">
+        {copy.backgroundTitleTop}{" "}
+        <span className="font-news font-normal tracking-[-.02em] normal-case italic">
+          {copy.backgroundTitleAccent}
+        </span>
+        <span className="text-signal">.</span>
+      </h2>
+
+      <div className="mt-10 md:mt-12">
+        <p className="label mb-4 text-paper/45">{copy.experienceLabel}</p>
+        <ol className="grid border-t border-paper/15 md:grid-cols-3">
+          {experience.map((e) => (
+            <li
+              key={e.org}
+              className="group relative flex flex-col justify-between border-b border-paper/15 py-6 md:border-b-0 md:border-l md:px-6 md:first:border-l-0 md:first:pl-0"
+            >
+              <span className="absolute top-0 left-0 h-[2px] w-0 bg-signal transition-all duration-500 group-hover:w-full" />
+              <div>
+                <div className="flex items-baseline justify-between gap-3">
+                  <span className="label text-signal">{e.span}</span>
+                  <span className="font-news text-[15px] text-paper/60 italic">{e.role}</span>
+                </div>
+                <h3 className="mt-3 font-display text-[22px] leading-tight font-black tracking-[-.03em] uppercase">
+                  {e.org}
+                </h3>
+                <p className="mt-2 font-news text-[17px] leading-snug text-paper/75">{e.line}</p>
+              </div>
+              <p className="label mt-4 text-paper/45">{e.tags.join("  ·  ")}</p>
+            </li>
+          ))}
+        </ol>
+      </div>
+
+      <div className="mt-10 md:mt-12">
+        <p className="label mb-4 text-paper/45">{copy.educationLabel}</p>
+        <ol className="grid border-t border-paper/15 sm:grid-cols-3">
+          {education.map((ed) => (
+            <li
+              key={ed.school}
+              className="group relative border-b border-paper/15 py-5 sm:border-b-0 sm:border-l sm:px-6 sm:first:border-l-0 sm:first:pl-0"
+            >
+              <span className="absolute top-0 left-0 h-[2px] w-0 bg-signal transition-all duration-500 group-hover:w-full" />
+              <div className="flex items-baseline justify-between gap-3">
+                <span className="label text-paper/50">{ed.span}</span>
+                <span className="font-news text-[15px] text-signal italic">{ed.grade}</span>
+              </div>
+              <h3 className="mt-3 font-display text-[18px] leading-tight font-bold tracking-[-.02em]">
+                {ed.degree}
+              </h3>
+              <p className="mt-1 font-news text-[17px] text-paper/70 italic">{ed.school}</p>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+  );
+}
+
 export function Contact() {
   return (
     <section
       id="contact"
-      className="relative scroll-mt-4 overflow-hidden px-5 pt-28 pb-10 md:px-10"
+      className="relative scroll-mt-4 overflow-hidden border-t border-paper/15 px-5 pt-24 pb-10 md:px-10 md:pt-28"
     >
       <span
         aria-hidden="true"

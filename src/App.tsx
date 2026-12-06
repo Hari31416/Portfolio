@@ -3,7 +3,7 @@ import Cursor from "./components/Cursor";
 import Gallery from "./components/Gallery";
 import Hero from "./components/Hero";
 import Manifesto from "./components/Manifesto";
-import { Contact, DayJob, Ticker } from "./components/Sections";
+import { Background, Contact, DayJob, Ticker } from "./components/Sections";
 import { person } from "./data/content";
 
 export default function App() {
@@ -28,12 +28,15 @@ export default function App() {
         <span className="hidden text-paper md:absolute md:left-1/2 md:block md:-translate-x-1/2">
           {person.role} · {person.where}
         </span>
-        <nav className="flex gap-5 text-paper">
+        <nav className="flex gap-4 text-paper sm:gap-5">
           <a href="#work" className="hover:text-signal">
             Projects
           </a>
           <a href="#day-job" className="hover:text-signal">
             Work
+          </a>
+          <a href="#background" className="hover:text-signal">
+            Background
           </a>
           <a href="#contact" className="hover:text-signal">
             Contact
@@ -46,6 +49,7 @@ export default function App() {
         <Gallery />
         <Ticker />
         <DayJob />
+        <Background />
         <Contact />
       </main>
     </div>

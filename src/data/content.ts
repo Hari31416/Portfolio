@@ -13,6 +13,21 @@ export interface Project {
   url: string;
 }
 
+export interface Experience {
+  span: string;
+  role: string;
+  org: string;
+  line: string;
+  tags: string[];
+}
+
+export interface Education {
+  span: string;
+  degree: string;
+  school: string;
+  grade: string;
+}
+
 export const person = {
   name: "Harikesh Kushwaha",
   first: "Harikesh",
@@ -48,10 +63,62 @@ export const copy = {
   dayJobLabel: "( 03 ) Day job",
   dayJobTitleTop: "AI for",
   dayJobTitleAccent: "government",
-  contactLabel: "( 04 ) Contact",
+  dayJobNote:
+    "KPMG · AI Center of Excellence. Agentic, retrieval, and voice systems built for public infrastructure.",
+  backgroundLabel: "( 04 ) Background",
+  backgroundTitleTop: "Experience",
+  backgroundTitleAccent: "& education",
+  experienceLabel: "Experience",
+  educationLabel: "Education",
+  contactLabel: "( 05 ) Contact",
   contactAction: "Say hi",
   footerNote: "© 2026 · Served from R2 via a custom Worker",
 };
+
+export const experience: Experience[] = [
+  {
+    span: "2025 — Present",
+    role: "AI Engineer",
+    org: "KPMG",
+    line: "Multilingual citizen AI, legal hybrid RAG, conversational BI, and microVM execution for Indian government platforms.",
+    tags: ["LangGraph", "vLLM", "Qdrant"],
+  },
+  {
+    span: "2024 — 2025",
+    role: "Senior Analyst",
+    org: "Paisabazaar",
+    line: "Credit-risk and fraud ML models, LoRA-tuned LLaMA for Hinglish call scoring, and ColBERT v2 bureau Q&A.",
+    tags: ["PyTorch", "LoRA", "ColBERT v2"],
+  },
+  {
+    span: "2023 — 2024",
+    role: "Junior Data Scientist",
+    org: "Nuvoretail",
+    line: "Automated Amazon and Flipkart ad-bidding with ML models, a Flask review service, and Airflow pipelines.",
+    tags: ["Python", "Flask", "Airflow"],
+  },
+];
+
+export const education: Education[] = [
+  {
+    span: "2025 — Present",
+    degree: "M.Tech. in AI & ML",
+    school: "BITS Pilani",
+    grade: "8.1 CGPA",
+  },
+  {
+    span: "2021 — 2023",
+    degree: "M.Sc. in Physics",
+    school: "IIT Delhi",
+    grade: "8.6 GPA",
+  },
+  {
+    span: "2018 — 2021",
+    degree: "B.Sc. in Physics",
+    school: "Banaras Hindu University",
+    grade: "8.4 GPA",
+  },
+];
 
 // KPMG work, given equal weight. No links: these are employer projects.
 export const work = [
