@@ -237,6 +237,24 @@ export const projects: Project[] = [
     cats: ["tools"],
     url: "https://github.com/Hari31416/kagglex",
   },
+  {
+    id: "md2pdf",
+    name: "md2pdf",
+    line: "Pure-Python Markdown-to-PDF compiler with Mermaid diagrams, math, and tables; no Pandoc or browser.",
+    stat: "0 binary deps",
+    tags: ["Python", "ReportLab", "PyPI"],
+    cats: ["tools"],
+    url: "https://github.com/Hari31416/md2pdf",
+  },
+  {
+    id: "r2-webdav",
+    name: "R2 WebDAV",
+    line: "Extended a Cloudflare Workers WebDAV server on R2 with an OPDS 1.2 e-book catalog and cached EPUB metadata.",
+    stat: "OPDS 1.2",
+    tags: ["Workers", "R2", "TypeScript"],
+    cats: ["tools"],
+    url: "https://github.com/Hari31416/r2-webdav",
+  },
 ];
 
 export const ticker = [
