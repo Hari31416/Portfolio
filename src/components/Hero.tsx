@@ -238,17 +238,11 @@ export default function Hero() {
     };
   }, []);
 
-  const f = frames[frame];
   return (
     <section className="relative flex h-[100svh] min-h-[560px] flex-col">
-      <div className="flex items-start justify-between gap-6 px-5 pt-24 md:px-10">
+      <div className="px-5 pt-24 md:px-10">
         <p className="max-w-[28ch] font-news text-[clamp(19px,1.7vw,26px)] leading-snug text-paper/80 animate-[up_.9s_.2s_both]">
           {copy.heroIntro}
-        </p>
-        <p className="label hidden text-right text-paper/50 md:block">
-          <span className="text-signal">{f.lang === "hi" ? "Devanagari" : "Latin"}</span>
-          <br />
-          {String(frame + 1).padStart(2, "0")} / {String(frames.length).padStart(2, "0")}
         </p>
       </div>
       <canvas
