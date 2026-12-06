@@ -72,7 +72,6 @@ export const copy = {
   educationLabel: "Education",
   contactLabel: "( 05 ) Contact",
   contactAction: "Say hi",
-  footerNote: "© 2026 · Served from R2 via a custom Worker",
 };
 
 export const experience: Experience[] = [

@@ -161,7 +161,6 @@ export function Contact() {
             {l.label} ↗
           </a>
         ))}
-        <span className="opacity-50 sm:ml-auto">{copy.footerNote}</span>
       </div>
     </section>
   );
